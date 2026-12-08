@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "effect": "BLACKWALL BREACH",
+  "brightness": 0.55,
+  "speed": 1.0,
+  "fps": 30,
+  "rain": "#00FF41",
+  "anomaly": "#FF003C"
+}

@@ -1,0 +1,11 @@
+[Unit]
+Description=CHROME-80HE keyboard lighting
+PartOf=graphical-session.target
+
+[Service]
+Type=exec
+ExecStart=:@EXECUTABLE@ service --live
+TimeoutStopSec=10
+
+[Install]
+WantedBy=graphical-session.target

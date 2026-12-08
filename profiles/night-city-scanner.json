@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "effect": "NIGHT CITY SCANNER",
+  "brightness": 0.55,
+  "speed": 1.0,
+  "fps": 30,
+  "palette": [
+    "#FCEE0A",
+    "#00F0FF"
+  ]
+}

@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.o
+*.so
+vendor/wooting-rgb-sdk/linux/libwooting-rgb-sdk.pc

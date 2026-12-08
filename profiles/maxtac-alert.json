@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "effect": "MAXTAC ALERT",
+  "brightness": 0.55,
+  "speed": 1.0,
+  "fps": 30,
+  "palette": [
+    "#FF003C",
+    "#0066FF"
+  ]
+}

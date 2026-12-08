@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "effect": "RELIC MALFUNCTION",
+  "brightness": 0.55,
+  "speed": 1.0,
+  "fps": 30,
+  "palette": [
+    "#FF0055",
+    "#00E5FF",
+    "#4433FF"
+  ]
+}

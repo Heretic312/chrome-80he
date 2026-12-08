@@ -1,0 +1,103 @@
+row	column	probe_rgb	observation	sdk_reset
+0	0	0,24,24	Esc dimmed on follow-up. Earlier repeat showed no visible change	true
+0	1	0,24,24	F1 dimmed on follow-up. Earlier repeat showed no visible change	true
+0	2	0,24,24	F2 dimmed on follow-up. Earlier repeat stayed white	true
+0	3	0,24,24	F3 dimmed	true
+0	4	0,24,24	F4 dimmed	true
+0	5	0,24,24	F5 dimmed	true
+0	6	0,24,24	F6 dimmed	true
+0	7	0,24,24	F7 dimmed	true
+0	8	0,24,24	F8 dimmed	true
+0	9	0,24,24	Whole board stayed white throughout repeat	true
+0	10	0,24,24	F9 dimmed	true
+0	11	0,24,24	F10 dimmed	true
+0	12	0,24,24	F11 dimmed	true
+0	13	0,24,24	F12 dimmed	true
+0	14	0,24,24	Mode button dimmed	true
+0	15	0,24,24	Prt Sc dimmed	true
+0	16	0,24,24	Pause dimmed	true
+1	0	0,24,24	Tilde key dimmed	true
+1	1	0,24,24	1 key dimmed	true
+1	2	0,24,24	2 key dimmed	true
+1	3	0,24,24	3 key dimmed	true
+1	4	0,24,24	4 key dimmed	true
+1	5	0,24,24	5 key dimmed	true
+1	6	0,24,24	6 key dimmed	true
+1	7	0,24,24	7 key dimmed	true
+1	8	0,24,24	8 key dimmed	true
+1	9	0,24,24	9 key dimmed	true
+1	10	0,24,24	0 key dimmed	true
+1	11	0,24,24	Underscore key dimmed	true
+1	12	0,24,24	Equals key dimmed	true
+1	13	0,24,24	Whole board stayed white	true
+1	14	0,24,24	Backspace dimmed	true
+1	15	0,24,24	Ins dimmed	true
+1	16	0,24,24	Pg Up dimmed	true
+2	0	0,24,24	Tab (left side) dimmed on follow-up. Earlier probe stayed white	true
+2	1	0,24,24	Q dimmed	true
+2	2	0,24,24	W dimmed	true
+2	3	0,24,24	E dimmed	true
+2	4	0,24,24	R dimmed	true
+2	5	0,24,24	T dimmed	true
+2	6	0,24,24	Y dimmed	true
+2	7	0,24,24	U dimmed	true
+2	8	0,24,24	I dimmed	true
+2	9	0,24,24	O dimmed	true
+2	10	0,24,24	P dimmed	true
+2	11	0,24,24	Left bracket key dimmed	true
+2	12	0,24,24	Right bracket key dimmed	true
+2	13	0,24,24	Backslash dimmed	true
+2	14	0,24,24	Delete dimmed	true
+2	15	0,24,24	Page Down dimmed	true
+2	16	0,24,24	No visible change	true
+3	13	0,24,24	Whole board stayed white on single-position repeat. Follow-up also showed no visible key or light-bar change	true
+3	12	0,24,24	Whole board stayed white on single-position repeat	true
+3	14	0,24,24	Return (Enter) dimmed on follow-up individual probe. Earlier repeat showed no visible change.	true
+3	15	0,24,24	Whole board stayed white on single-position repeat	true
+3	16	0,24,24	Keys stayed white. User observed a light-bar segment still dim after SDK reset. Onset and segment identity unknown. Follow-up individual probe showed no visible change.	true
+4	11	0,24,24	Slash key dimmed on single-position repeat	true
+4	12	0,24,24	Whole board stayed white on single-position repeat	true
+4	13	0,24,24	Whole board stayed white on single-position repeat	true
+4	14	0,24,24	Right Shift dimmed on single-position repeat	true
+4	15	0,24,24	Up Arrow dimmed on single-position repeat	true
+4	16	0,24,24	Whole board stayed white on single-position repeat	true
+5	0	0,24,24	Left Ctrl dimmed	true
+5	1	0,24,24	Meta dimmed	true
+5	2	0,24,24	Left Alt dimmed	true
+5	3	0,24,24	Whole board stayed white	true
+5	4	0,24,24	Left part of spacebar dimmed (observer correction)	true
+5	5	0,24,24	Center of spacebar dimmed	true
+5	6	0,24,24	Center of spacebar dimmed	true
+5	7	0,24,24	Spacebar directly below N dimmed	true
+5	8	0,24,24	Spacebar under M dimmed	true
+5	9	0,24,24	Whole board stayed white	true
+5	10	0,24,24	Right Alt dimmed	true
+5	11	0,24,24	Right Ctrl dimmed	true
+5	12	0,24,24	Fn dimmed	true
+5	13	0,24,24	Whole board stayed white	true
+5	14	0,24,24	Left Arrow dimmed	true
+5	15	0,24,24	Down Arrow dimmed	true
+5	16	0,24,24	Right Arrow dimmed	true
+3	0	0,24,24	Caps Lock dimmed on individual probe	true
+3	1	0,24,24	A dimmed on individual probe	true
+3	2	0,24,24	S dimmed on individual probe	true
+3	3	0,24,24	D dimmed on individual probe	true
+3	4	0,24,24	F dimmed on individual probe	true
+3	5	0,24,24	G dimmed on individual probe	true
+3	6	0,24,24	H dimmed on individual probe	true
+3	7	0,24,24	J dimmed on individual probe	true
+3	8	0,24,24	K dimmed on individual probe	true
+3	9	0,24,24	L dimmed on individual probe	true
+3	10	0,24,24	Semicolon dimmed on individual probe	true
+3	11	0,24,24	Apostrophe dimmed on individual probe	true
+4	0	0,24,24	Left Shift dimmed on individual probe	true
+4	1	0,24,24	No visible change on individual probe	true
+4	2	0,24,24	Z dimmed on individual probe	true
+4	3	0,24,24	X dimmed on individual probe	true
+4	4	0,24,24	C dimmed on individual probe	true
+4	5	0,24,24	V dimmed on individual probe	true
+4	6	0,24,24	B dimmed on individual probe	true
+4	7	0,24,24	N dimmed on individual probe	true
+4	8	0,24,24	M dimmed on individual probe	true
+4	9	0,24,24	Comma dimmed on individual probe	true
+4	10	0,24,24	Period dimmed on individual probe	true
