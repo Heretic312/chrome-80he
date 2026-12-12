@@ -1,0 +1,80 @@
+name: CHROME-80HE offline CI
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: chrome80he-ci-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12.12'
+      - name: Verify runner isolation
+        run: |
+          set -euo pipefail
+          test "$(id -u)" -ne 0
+          if compgen -G '/dev/hidraw*' >/dev/null || [[ -d /dev/bus/usb ]]; then
+            echo 'Refusing runner with USB device nodes' >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/ci-guard"
+          printf '#!/bin/sh\necho "Service control forbidden in CI" >&2\nexit 125\n' > "$RUNNER_TEMP/ci-guard/systemctl"
+          chmod 755 "$RUNNER_TEMP/ci-guard/systemctl"
+          echo "$RUNNER_TEMP/ci-guard" >> "$GITHUB_PATH"
+      - name: Native build prerequisites (extract only)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hidapi" "$RUNNER_TEMP/debs"
+          cd "$RUNNER_TEMP/debs"
+          apt-get download libhidapi-dev libhidapi-hidraw0
+          for package in ./*.deb; do
+            dpkg-deb -x "$package" "$RUNNER_TEMP/hidapi"
+          done
+          arch=$(gcc -print-multiarch)
+          lib="$RUNNER_TEMP/hidapi/usr/lib/$arch"
+          echo "PKG_CONFIG_PATH=$lib/pkgconfig" >> "$GITHUB_ENV"
+          echo "PKG_CONFIG_SYSROOT_DIR=$RUNNER_TEMP/hidapi" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$lib" >> "$GITHUB_ENV"
+          shellcheck --version
+      - name: Install pinned direct Python dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/ci-venv"
+          source "$RUNNER_TEMP/ci-venv/bin/activate"
+          echo "$RUNNER_TEMP/ci-venv/bin" >> "$GITHUB_PATH"
+          python -m pip install --only-binary=:all: -r ci/requirements-ci.txt
+          python -m pip check
+          python -m pip freeze --all
+      - name: Build vendored native SDK
+        run: |
+          pkg-config --modversion hidapi-hidraw
+          make -C vendor/wooting-rgb-sdk/linux clean
+          make -C vendor/wooting-rgb-sdk/linux
+          cp vendor/wooting-rgb-sdk/linux/libwooting-rgb-sdk.so native/
+      - name: Offline pytest suite
+        run: python -m pytest -q
+      - name: Validate bundled JSON profiles
+        run: python -m ci.validate_profiles
+      - name: ShellCheck tracked shell scripts
+        run: |
+          git ls-files -z '*.sh' | xargs -0 -r shellcheck --severity=warning
+      - name: Mock installation lifecycle
+        run: bash ci/mock_install.sh
+      - name: Audit installed Python dependencies
+        if: ${{ !cancelled() }}
+        run: |
+          python -m pip_audit --strict --progress-spinner off
