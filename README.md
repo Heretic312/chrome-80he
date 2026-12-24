@@ -61,7 +61,7 @@ The TUI requires Textual, Typer and psutil. After explicit hardware approval, `p
 
 ## Native build and tests
 
-The project-local Linux sources in `vendor/wooting-rgb-sdk` come from [Wooting's SDK at b969abe](https://github.com/WootingKb/wooting-rgb-sdk/tree/b969abe7f1da578e144fbfd9c69cbbed3f6c1cec). The vendor directory includes the upstream MPL-2.0 license. With GCC, GNU Make, pkg-config and hidapi-hidraw development files available, build the library locally for the ABI tests:
+The project local Linux sources in `vendor/wooting-rgb-sdk` come from [Wooting's SDK at b969abe](https://github.com/WootingKb/wooting-rgb-sdk/tree/b969abe7f1da578e144fbfd9c69cbbed3f6c1cec). The vendor directory includes the upstream MPL-2.0 license. With GCC, GNU Make, pkg-config and hidapi-hidraw development files available, build the library locally for the ABI tests:
 
 ```sh
 make -C vendor/wooting-rgb-sdk/linux
@@ -74,4 +74,4 @@ Tests require pytest and psutil and run offline. The CLI requires Typer. The leg
 
 ## Hardware verification
 
-On the tested ANSI 80HE, BLACKWALL BREACH delivered 299 frames in a ten-second run at 80% brightness. The observer confirmed green rain, red anomalies and restoration of the white onboard profile. A separate CS2 cycle released the device, produced zero RGB frames during 163.3 seconds of suspension, and resumed after game exit. The observer confirmed effect resumption and final white lighting. The color during CS2 was uncertain. Phase 6 service checks used mock output and temporary install prefixes.
+On the tested ANSI 80HE, BLACKWALL BREACH delivered 299 frames in a ten-second run at 80% brightness. I confirmed green rain, red anomalies and restoration of the white onboard profile. A separate CS2 cycle released the device, produced zero RGB frames during 163.3 seconds of suspension, and resumed after game exit. I also confirmed effect resumption and final white lighting. The color during CS2 was uncertain. Phase 6 service checks used mock output and temporary install prefixes.
