@@ -75,3 +75,5 @@ Tests require pytest and psutil and run offline. The CLI requires Typer. The leg
 ## Hardware verification
 
 On the tested ANSI 80HE, BLACKWALL BREACH delivered 299 frames in a ten-second run at 80% brightness. I confirmed green rain, red anomalies and restoration of the white onboard profile. A separate CS2 cycle released the device, produced zero RGB frames during 163.3 seconds of suspension, and resumed after game exit. I also confirmed effect resumption and final white lighting. The color during CS2 was uncertain. Phase 6 service checks used mock output and temporary install prefixes.
+
+<!-- Temporary test of the GitHub Actions pull_request trigger. -->
